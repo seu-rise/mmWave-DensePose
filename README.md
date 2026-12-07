@@ -10,6 +10,7 @@ Rui Zhou, Hui Zhang, Jixin Chen and Wei Hong.
 [![Paper](https://img.shields.io/badge/Paper-Engineering%202026-b31b1b?style=flat-square)](https://doi.org/10.1016/j.eng.2026.10.001)
 [![Project Page](https://img.shields.io/badge/Project-Page-2563eb?style=flat-square&logo=github)](https://seu-rise.github.io/mmWave-DensePose/)
 [![Dataset](https://img.shields.io/badge/Dataset-ScienceDB-168a73?style=flat-square)](https://www.scidb.cn/detail?dataSetId=96bb16b514eb4f69b79293d230666c10)
+[![Dataset on Zenodo](https://img.shields.io/badge/Dataset-Zenodo-1682b4?style=flat-square)](https://zenodo.org/records/23727560)
 [![Pretrained Models](https://img.shields.io/badge/Models-Pretrained-7356a6?style=flat-square)](docs/guides/paper-assets.md)
 [![Documentation](https://img.shields.io/badge/Docs-User%20Guide-0e7490?style=flat-square)](docs/guides/README.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-3b8c6e?style=flat-square)](LICENSE)
@@ -61,8 +62,8 @@ with synchronized radar points, skeletons and images before downloading.
 | Pose annotations | 19 Kinect V2 joints |
 | Synchronized reference modalities | Anonymized color, depth, infrared, body index and timestamps |
 
-The dataset, model weights and saved prediction packages are published on
-[ScienceDB](https://www.scidb.cn/detail?dataSetId=96bb16b514eb4f69b79293d230666c10).
+Both mirrors provide the same dataset, model weights and saved predictions. Download from
+[ScienceDB](https://www.scidb.cn/detail?dataSetId=96bb16b514eb4f69b79293d230666c10) or [Zenodo](https://zenodo.org/records/23727560).
 Install the dataset into its managed location:
 
 ```bash

@@ -16,10 +16,10 @@
       animation: false,
       color: ['#9b713e', '#2c819b', '#db875a'],
       legend: {
-        top: 16, textStyle: { color: '#475467', fontSize: compact ? 11 : 14 },
+        top: 8, textStyle: { color: '#475467', fontSize: compact ? 11 : 14 },
         data: ['P5–P95', 'Min–max / IQR', 'Mean'],
       },
-      grid: { left: compact ? 66 : 92, right: 24, top: 65, bottom: compact ? 82 : 92 },
+      grid: { left: 60, right: 24, top: 48, bottom: 66 },
       tooltip: {
         trigger: 'axis', confine: true,
         formatter: items => {
@@ -31,7 +31,7 @@
       },
       xAxis: {
         type: 'category', data: data.labels, name: 'Dataset', nameLocation: 'middle',
-        nameGap: compact ? 52 : 58, axisTick: { show: false },
+        nameGap: 46, axisTick: { show: false },
         axisLabel: { interval: 0, rotate: compact ? 20 : 0, fontSize: compact ? 11 : 15, color: '#475467' },
         nameTextStyle: { fontSize: compact ? 13 : 17, color: '#344054' },
       },

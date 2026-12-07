@@ -87,8 +87,8 @@
     .chart-grid h3 { font-size: 15px; padding: 0 4px; }
     .radar-histogram-chart, .dataset-comparison-chart { width: 100%; height: 350px; }
     .section-link { display: inline-block; font-size: 13px; color: var(--primary); margin-top: 18px; font-weight: 600; }
-    .dataset-resource-links { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-    .dataset-resource-links .section-link { margin-top: 0; }
+    .dataset-resource-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+    .dataset-resource-links .section-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 0; }
     .publication-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 4px; color: var(--primary); }
     .publication-icon:hover { border-color: var(--primary); background: #eaf3f3; }
     .publication-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -968,10 +968,15 @@
       <div class="dataset-strip" role="list"><div class="dataset-item" role="listitem"><b>101</b><span>Subjects</span></div><div class="dataset-item" role="listitem"><b>141</b><span>Continuous sequences</span></div><div class="dataset-item" role="listitem"><b>570,124</b><span>Valid synchronized frames</span></div><div class="dataset-item" role="listitem"><b>164</b><span>Mean valid radar points / frame</span></div></div>
       <div class="dataset-facts"><span><b>Radar</b> · x, y, z, Doppler, SNR</span><span><b>Pose</b> · 19 3D joints</span><span><b>Images</b> · Color, depth, silhouette</span></div>
       <div class="chart-grid">
-        <figure><h3>Radar point density</h3><div id="radarPointHistogram" class="radar-histogram-chart" aria-label="Distribution of radar point counts per frame"></div><figcaption>Point counts over 570,124 frames, in 10-point intervals. The line shows the cumulative frame proportion.</figcaption></figure>
+        <figure><h3>Radar point density</h3><div id="radarPointHistogram" class="radar-histogram-chart" aria-label="Distribution of radar point counts per frame"></div><figcaption>Point counts over 570,124 frames, in 10-point intervals. Bars use the left percentage axis. The cumulative line uses the right percentage axis.</figcaption></figure>
         <figure><h3>Point density across datasets</h3><div id="datasetPointComparison" class="dataset-comparison-chart" role="img" aria-label="Radar point count distributions across five datasets"></div><figcaption>Boxes: median and interquartile range. Whiskers: min–max. Brown marks: P5–P95. Diamonds: mean.</figcaption></figure>
       </div>
-      <div class="dataset-resource-links"><a class="section-link" href="https://github.com/seu-rise/mmWave-DensePose#dataset">Dataset guide ↗</a><a class="publication-icon" href="https://www.scidb.cn/detail?dataSetId=96bb16b514eb4f69b79293d230666c10" target="_blank" rel="noopener noreferrer" aria-label="Download dataset, weights and predictions on ScienceDB" title="Dataset, weights and predictions on ScienceDB"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="5.5" rx="6" ry="2.5"/><path d="M3 5.5v12c0 1.4 2.7 2.5 6 2.5 1.2 0 2.3-.1 3.2-.4M3 11.5C3 12.9 5.7 14 9 14c1.2 0 2.3-.1 3.2-.4M15 5.5v4M15.5 18.5 22 12m-5 0h5v5"/></svg></a></div>
+      <div class="dataset-resource-links">
+        <a class="section-link" href="https://github.com/seu-rise/mmWave-DensePose/blob/main/docs/guides/dataset.md"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></svg>Installation guide</a>
+        <span>Download mirrors</span>
+        <a class="section-link" href="https://zenodo.org/records/23727560"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Zenodo</a>
+        <a class="section-link" href="https://www.scidb.cn/detail?dataSetId=96bb16b514eb4f69b79293d230666c10"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>ScienceDB</a>
+      </div>
     </section>
 
     <section id="samples" class="page-shell section" aria-labelledby="samples-title">
@@ -1690,7 +1695,7 @@
         line: '#c87647',
         mark: '#7d5a2e',
       };
-      const axisLabelSize = isCompact ? 11 : 15;
+      const axisLabelSize = isCompact ? 12 : 14;
       const axisNameSize = isCompact ? 12 : 16;
       const legendSize = isCompact ? 11 : 14;
 
@@ -1699,31 +1704,10 @@
         animationDuration: 900,
         animationEasing: 'cubicOut',
         color: [chartColors.bar, chartColors.line],
-        title: {
-          text: 'Distribution of Radar Point Counts per Frame',
-          subtext: '570,124 valid frames | bin width = 10 points',
-          left: isCompact ? 14 : 28,
-          top: isCompact ? 14 : 20,
-          textStyle: {
-            color: '#17212b',
-            fontSize: isCompact ? 14 : 20,
-            fontWeight: 760,
-          },
-          subtextStyle: {
-            color: '#667085',
-            fontSize: isCompact ? 10 : 12,
-          },
-        },
-        grid: {
-          left: isCompact ? 48 : 84,
-          right: isCompact ? 52 : 92,
-          top: isCompact ? 104 : 112,
-          bottom: isCompact ? 82 : 92,
-          containLabel: true,
-        },
+        grid: { left: 46, right: 48, top: 48, bottom: 66 },
         legend: {
-          top: isCompact ? 66 : 42,
-          right: isCompact ? 14 : 30,
+          top: 8,
+          left: 'center',
           itemGap: isCompact ? 10 : 18,
           textStyle: {
             color: '#344054',
@@ -1778,7 +1762,7 @@
           type: 'category',
           name: 'Radar points per frame',
           nameLocation: 'middle',
-          nameGap: isCompact ? 42 : 52,
+          nameGap: 46,
           nameTextStyle: {
             color: '#344054',
             fontSize: axisNameSize,
@@ -1798,9 +1782,6 @@
         yAxis: [
           {
             type: 'value',
-            name: 'Frame proportion (%)',
-            nameLocation: 'middle',
-            nameRotate: 90,
             min: 0,
             max: RADAR_POINT_HISTOGRAM.yMax,
             nameGap: isCompact ? 38 : 56,
@@ -1823,9 +1804,6 @@
           },
           {
             type: 'value',
-            name: 'Cumulative proportion (%)',
-            nameLocation: 'middle',
-            nameRotate: -90,
             min: 0,
             max: 100,
             nameGap: isCompact ? 42 : 62,
