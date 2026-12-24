@@ -66,6 +66,13 @@ for playback controls, TensorBoard and SSH access.
 
 ## Dataset and pretrained assets
 
+Explore the dataset on our [GitHub Pages project site](https://seu-rise.github.io/mmWave-DensePose/)
+before downloading. The [dataset charts](https://seu-rise.github.io/mmWave-DensePose/#dataset)
+compare radar point density across five datasets. In the
+[interactive motion samples](https://seu-rise.github.io/mmWave-DensePose/#samples),
+rotate the 3D point cloud and step through synchronized skeletons and images.
+To browse all 141 sequences, open the [live GUI](https://mmwave.seu-rise.cn/?view=dataset).
+
 | Dataset property | Value |
 | --- | --- |
 | Participants / continuous sequences | 101 / 141 |
