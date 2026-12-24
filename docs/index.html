@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mmWave-DensePose | Radar Human Pose Estimation</title>
-  <meta name="description" content="mmWave-DensePose: a four-chip cascaded radar prototype, a 101-subject motion dataset, and PAST-Net for radar-only 3D human pose estimation with 4.08 cm MLE." />
+  <meta name="description" content="Explore 141 radar sequences and replay PAST-Net predictions in the live demo. Radar-only 3D human pose estimation with 4.08 cm mean localization error." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c8a62945ef04752b5f6a928e7ce4e02"}'></script><!-- End Cloudflare Web Analytics -->
   <style>
@@ -50,6 +50,35 @@
     .resource-links a { display: inline-flex; gap: 24px; align-items: center; border: 1px solid var(--border); border-radius: 4px; padding: 8px 16px; font-size: 13px; font-weight: 600; background: #fff; }
     .resource-links a:first-child { background: var(--ink); border-color: var(--ink); color: #fff; }
     .resource-links a:hover { border-color: var(--primary); }
+    .resource-links a.demo-link { background: var(--primary); border-color: var(--primary); color: white; }
+    .resource-links .demo-link:hover, .demo-open:hover { background: #0c5260; }
+    #demo { scroll-margin-top: -40px; }
+    #demo .section-head { margin-bottom: 24px; }
+    .demo-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(268px, 27%); gap: clamp(24px, 3vw, 48px); align-items: center; }
+    .demo-preview { display: block; border-radius: 7px; box-shadow: var(--shadow-md); background: #141926; }
+    .demo-preview img { width: 100%; height: auto; border-radius: inherit; }
+    .demo-choices { border-top: 1px solid var(--border); }
+    .demo-choices button { display: block; width: 100%; text-align: left; padding: 12px 14px 12px 20px; color: var(--ink); cursor: pointer; background: transparent; border: 0; border-bottom: 1px solid var(--border); font-size: 17px; font-weight: 600; }
+    .demo-choices button:hover { background: #eaf0ee; }
+    .demo-choices button[aria-pressed="true"] { background: #e1eeec; color: var(--primary); box-shadow: inset 3px 0 var(--primary); }
+    .demo-choices span { display: block; font-size: 14px; font-weight: 400; line-height: 1.45; margin-top: 4px; color: #455b63; }
+    .demo-open { display: flex; align-items: center; justify-content: space-between; background: var(--primary); border-radius: 4px; color: white; font-size: 15px; font-weight: 600; margin-top: 20px; padding: 11px 18px; }
+    .demo-open::after { content: "↗"; }
+    .demo-preview[hidden], .demo-choices[hidden] { display: none; }
+    .demo-layout:has(.demo-choices[hidden]) .demo-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 1080px) {
+      .demo-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .demo-choices { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .demo-choices button { padding: 12px; font-size: 15px; }
+      .demo-open { margin-top: 12px; }
+    }
+    @media (max-width: 650px) {
+      #demo { scroll-margin-top: -20px; }
+      .demo-choices { grid-template-columns: 1fr 1fr; }
+      .demo-choices span { display: none; }
+      .demo-choices button { text-align: center; padding: 12px 4px; }
+      .resource-links a { gap: 8px; padding-inline: 12px; }
+    }
     .hero-result { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
     .hero-result strong { font-size: 35px; letter-spacing: -1px; line-height: 1; }
     .hero-result strong small { font-size: 17px; font-weight: 400; letter-spacing: 0; }
@@ -918,7 +947,7 @@
         <span>mmWave-DensePose</span>
       </a>
       <div class="nav-links">
-        <a href="#overview">Overview</a><a href="#hardware">System</a><a href="#dataset">Dataset</a>
+        <a href="#overview">Overview</a><a href="#demo">Live demo</a><a href="#hardware">System</a><a href="#dataset">Dataset</a>
         <a href="#samples">Samples</a><a href="#method">PAST-Net</a><a href="#result">Results</a>
         <a href="#application">Application</a><a href="#citation">Citation</a>
         <a id="repositoryLink" class="external-link" href="https://github.com/seu-rise/mmWave-DensePose">Code ↗</a>
@@ -935,9 +964,9 @@
           <p class="authors">Jiang Liu, Yan Huang, Yanjun Zhang, Chengchang Tian, Zhen Yang, Kaihang Zheng, Rui Zhou, Hui Zhang, Jixin Chen, Wei Hong</p>
           <p class="affiliations">State Key Laboratory of Millimeter Waves, Southeast University<br>Purple Mountain Laboratories</p>
           <div class="resource-links" aria-label="Research resources">
+            <a class="demo-link" href="https://mmwave.seu-rise.cn/?view=results">Live demo <span aria-hidden="true">↗</span></a>
             <a href="https://www.sciencedirect.com/science/article/pii/S2095809926005606">Paper <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/seu-rise/mmWave-DensePose">Code <span aria-hidden="true">↗</span></a>
-            <a href="#result">Results <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-result"><strong>4.08 <small>cm</small></strong><p>Mean localization error<br><b>22.14% lower</b> than PntPoseAT</p></div>
         </div>
@@ -952,6 +981,56 @@
         <article><h3><span>03</span>PAST-Net</h3><p>Skeleton-aware spatial tokens and part-wise temporal attention recover 19 joints from radar observations.</p></article>
       </div>
     </section>
+
+    <section id="demo" class="page-shell section" aria-labelledby="demo-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Live demo</p><h2 id="demo-title">Explore the web GUI</h2></div>
+        <p>Browse all 141 sequences, replay predictions and compare training runs. The read-only demo streams compressed images with the original radar points and joint coordinates.</p>
+      </div>
+      <div class="demo-layout">
+        <div class="demo-gallery" id="demo-gallery">
+          <a class="demo-preview" href="https://mmwave.seu-rise.cn/?view=dataset">
+            <img src="assets/images/gui-dataset.jpg" width="1280" height="720" loading="lazy" alt="Dataset viewer with radar points, skeleton and four synchronized images from sequence 36, frame 144" />
+          </a>
+          <a class="demo-preview" href="https://mmwave.seu-rise.cn/?view=results">
+            <img src="assets/images/gui-results.jpg" width="1280" height="720" loading="lazy" alt="PAST-Net prediction replay with an Xbot avatar, joint errors and test metrics" />
+          </a>
+          <a class="demo-preview" href="https://mmwave.seu-rise.cn/?view=logs">
+            <img src="assets/images/gui-logs.jpg" width="1280" height="720" loading="lazy" alt="Training and validation curves for two PoseGraphNet runs" />
+          </a>
+          <a class="demo-preview" href="https://mmwave.seu-rise.cn/?view=official">
+            <img src="assets/images/gui-official.jpg" width="1280" height="720" loading="lazy" alt="Figure 11 showing a five-frame radar input and pose predictions from five models" />
+          </a>
+        </div>
+        <div>
+          <div class="demo-choices" role="group" aria-label="Preview a GUI panel" hidden>
+            <button type="button" aria-controls="demo-gallery">Dataset<span>Choose sequence 36 and frame 144 to revisit Figure 4.</span></button>
+            <button type="button" aria-controls="demo-gallery">Prediction replay<span>Compare the estimated pose with the reference and inspect errors at each joint.</span></button>
+            <button type="button" aria-controls="demo-gallery">Training logs<span>Compare loss and localization error across 37 recorded training runs.</span></button>
+            <button type="button" aria-controls="demo-gallery">Official results<span>Open Figure 11 to compare five models on the same motion.</span></button>
+          </div>
+          <a class="demo-open" href="https://mmwave.seu-rise.cn/?view=dataset">Open dataset</a>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const section = document.getElementById('demo');
+        const choices = section.querySelector('.demo-choices');
+        const open = section.querySelector('.demo-open');
+        const previews = section.querySelectorAll('.demo-preview');
+        const buttons = choices.querySelectorAll('button');
+        const show = (index) => {
+          previews.forEach((item, i) => { item.hidden = i !== index; });
+          buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+          open.href = previews[index].href;
+          open.textContent = 'Open ' + buttons[index].firstChild.textContent.toLowerCase();
+        };
+        buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+        choices.hidden = false;
+        show(0);
+      })();
+    </script>
 
     <section id="hardware" class="page-shell section" aria-labelledby="hardware-title">
       <div class="section-head"><div><p class="eyebrow">01 / System</p><h2 id="hardware-title">Dense radar sensing</h2></div><p>Four cascaded chips and Doppler-division multiple access (DDMA) bring fine angular resolution to human point-cloud sensing.</p></div>
@@ -1167,13 +1246,14 @@
     </section>
   </main>
   <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5 12 3.5l7 7M12 4v16.5" /></svg></a>
-  <footer class="page-shell"><div><b>mmWave-DensePose</b><br>Prototype, dataset and method for radar-only human pose estimation.</div><div class="footer-links"><a href="https://www.sciencedirect.com/science/article/pii/S2095809926005606">Paper ↗</a><a href="#citation">Citation ↑</a><a href="https://github.com/seu-rise/mmWave-DensePose">Code ↗</a><a href="https://github.com/seu-rise/mmWave-DensePose#dataset">Dataset guide ↗</a></div></footer>
+  <footer class="page-shell"><div><b>mmWave-DensePose</b><br>Prototype, dataset and method for radar-only human pose estimation.</div><div class="footer-links"><a href="https://mmwave.seu-rise.cn/?view=dataset">Live demo ↗</a><a href="https://www.sciencedirect.com/science/article/pii/S2095809926005606">Paper ↗</a><a href="#citation">Citation ↑</a><a href="https://github.com/seu-rise/mmWave-DensePose">Code ↗</a><a href="https://github.com/seu-rise/mmWave-DensePose#dataset-and-pretrained-assets">Dataset guide ↗</a></div></footer>
 
   <script>
     (() => {
       const navigation = document.querySelector('.nav-links');
       const header = document.querySelector('.site-header');
       const backToTopLink = document.querySelector('.back-to-top');
+      const demoControls = document.querySelector('.demo-layout');
       if (!navigation || !header || !backToTopLink) return;
 
       const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')]
@@ -1238,9 +1318,13 @@
         }
 
         setActiveSection(currentSectionId);
+        const preview = demoControls.getBoundingClientRect();
+        const overPreview = preview.right > backToTopLink.offsetLeft
+          && preview.top < backToTopLink.offsetTop + backToTopLink.offsetHeight
+          && preview.bottom > backToTopLink.offsetTop;
         backToTopLink.classList.toggle(
           'is-visible',
-          window.scrollY > Math.max(480, window.innerHeight * 0.75),
+          !overPreview && window.scrollY > Math.max(480, window.innerHeight * 0.75),
         );
       };
 
